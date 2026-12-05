@@ -53,6 +53,10 @@ AsyncSD depends on **SdFat v2**. PlatformIO installs it automatically via `libra
 include/AsyncSD/Version.h
 ```
 
+PlatformIO runs the script as both `pre:` and `post:` extra scripts; the
+`post:` run adds the build time and Git commit to project sources only, so
+repeat builds reuse the compiled framework.
+
 **Usage:**
 ```cpp
 #include "AsyncSD/Version.h"
