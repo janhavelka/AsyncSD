@@ -5,6 +5,10 @@ Auditor: Codex (automated review requested by maintainer)
 Scope: Full codebase review for failure, stall, block, or crash scenarios.  
 Target: ESP32-S2/S3, Arduino framework, PlatformIO, SdFat v2 (SdFs/FsFile).
 
+This is a historical record of the February implementation. The
+[December review](docs/functional-audit-2026-12-25.md) covers the current
+shutdown path and the remaining FAT32 overwrite limit issue.
+
 ## Executive Summary
 
 AsyncSD implements a nonblocking SD card manager using a worker task and bounded queues. The public API only enqueues work and never performs blocking I/O on the caller thread. The worker is the sole owner of SdFat objects and file handles.
